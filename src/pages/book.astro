@@ -1,0 +1,300 @@
+---
+// Booking page: a full landing page for the free clarity call.
+// No menu (BaseLayout minimal), every button scrolls to #book. Calendar: Trafft (see site.bookingEmbed).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Glyph from '../components/ui/Glyph.astro';
+import Ornament from '../components/ui/Ornament.astro';
+import FaqList from '../components/ui/FaqList.astro';
+import FinalCall from '../components/ui/FinalCall.astro';
+import VideoReviews from '../components/VideoReviews.astro';
+import { bookFaq, fit, problems, reviews, site, stats } from '../data/site';
+
+const pick = 'Pick a time';
+const heroImage = site.photo || '/work/post-03.jpg';
+const [years, clients, projects] = stats;
+
+const ticks = ['Free, no card needed', 'No pitch deck, no pressure', 'Times shown in your time zone'];
+
+// What the visitor takes away from the call.
+const outcomes = [
+  {
+    title: 'A look at your profiles',
+    // TODO: confirm you will review profiles before each call
+    text: 'Before we talk, I go through your Instagram and LinkedIn, so we skip the introductions and start with what matters.',
+  },
+  {
+    title: 'Your ideal client, named',
+    text: 'Who you help and what they want right now, in one sentence. If it is fuzzy, we sharpen it together.',
+  },
+  {
+    title: 'Where people drop off',
+    text: 'The exact step between someone seeing your post and booking a call where interested people stop.',
+  },
+  {
+    title: 'Your first fix',
+    text: 'One clear next step you can act on this week, even if we never work together.',
+  },
+];
+
+const process = [
+  { title: 'Pick a time', text: 'Choose a slot below. The calendar shows every time in your own time zone.' },
+  { title: 'Tell me about your offer', text: 'A few short questions when you book: what you coach, who for, and your Instagram or LinkedIn.' },
+  { title: 'The 30-minute call', text: 'A one-to-one video call with me. We go through your offer, your profiles and your path to a booked call.' },
+  { title: 'Your next step', text: 'If my system fits, I explain how we would work together. If it does not, I tell you that too.' },
+];
+
+const meta = [
+  { icon: 'clock', label: '30 minutes' },
+  { icon: 'calendar', label: 'Your time zone' },
+  { icon: 'check', label: 'Free' },
+];
+---
+
+<BaseLayout
+  minimal
+  title="Book a Free Clarity Call | bappysocials"
+  description="Book a free 30-minute clarity call with Bappy. We look at your coaching offer, your profiles and where interested people stop before booking. No pressure."
+>
+  <!-- ============================================================ hero -->
+  <section class="section hero book-hero" aria-labelledby="book-title">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Free · 30 minutes · One to one</p>
+        <h1 class="h1 hero__title" id="book-title">
+          <span class="hero__ln">Book your free</span>
+          <em class="hero__ln">clarity call.</em>
+        </h1>
+        <p class="lede hero__lede">
+          30 minutes with me. We look at your coaching offer, your Instagram and LinkedIn, and the step where interested
+          people stop before they book a call with you. You leave knowing what to fix first.
+        </p>
+        <ul class="book-ticks">
+          {
+            ticks.map((t) => (
+              <li>
+                <Glyph name="check" />
+                {t}
+              </li>
+            ))
+          }
+        </ul>
+        <div class="hero__ctas">
+          <a class="btn btn--lime" href="#book">{pick} <Glyph name="arrow-right" class="icon--arrow" /></a>
+          <a class="link-underline" href="#what-you-get">What you get from the call</a>
+        </div>
+      </div>
+
+      <div class="hero__art">
+        <figure class="hero__photo">
+          <img src={heroImage} alt={`${site.name}, founder of ${site.brand}`} width="1080" height="1350" fetchpriority="high" />
+        </figure>
+        <div class="hero__card">
+          <p>You talk to me, {site.nickname}.</p>
+          <span class="hero__card-sub">Not a sales team. Not an assistant.</span>
+        </div>
+      </div>
+    </div>
+
+    <ul class="hero__facts wrap">
+      {
+        [years, clients, projects].map((s) => (
+          <li>
+            <strong>{s.value}</strong>
+            <span>{s.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- =========================================================== pain -->
+  <section class="section section--shell pain">
+    <div class="wrap pain__grid">
+      <div>
+        <p class="eyebrow">Is this you?</p>
+        <h2 class="h2 pain__title">You post. <em>The calendar stays quiet.</em></h2>
+        <p class="pain__turn">If two or more of these sound familiar, this call is for you.</p>
+      </div>
+      <div>
+        <ol class="pain__list">
+          {
+            problems.map((p, i) => (
+              <li>
+                <span class="pain__num">0{i + 1}</span>
+                <span>{p}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="pain__explain">
+          None of this means your coaching is weak. Something between your posts and your calendar is missing. On the call,
+          we find out what it is.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================== what you get -->
+  <section class="section section--ivory startpath" id="what-you-get">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">What you get</p>
+      <h2 class="h2 h2--center">Four things you <em>leave with.</em></h2>
+      <Ornament />
+      <ol class="startpath__steps">
+        {
+          outcomes.map((o, i) => (
+            <li class:list={[i === outcomes.length - 1 && 'is-dark']}>
+              <span class="startpath__top">
+                <span class="startpath__num">0{i + 1}</span>
+              </span>
+              <h3 class="startpath__title">{o.title}</h3>
+              <p>{o.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="method__note">I will not promise numbers on the call. Results depend on your offer, your price and how you follow up.</p>
+    </div>
+  </section>
+
+  <!-- ========================================================== proof -->
+  <section class="section section--white quotes">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">From my clients</p>
+      <h2 class="h2 h2--center">Hear it <em>from them.</em></h2>
+      <Ornament />
+      <VideoReviews />
+      <p class="reviews__label">Reviews on Fiverr</p>
+      <ul class="reviews">
+        {
+          reviews.slice(0, 3).map((r) => (
+            <li class="review-shot">
+              <img src={r.src} alt={r.alt} width={r.w} height={r.h} loading="lazy" decoding="async" />
+            </li>
+          ))
+        }
+      </ul>
+      <p class="btn-row btn-row--center">
+        <a class="btn btn--lime" href="#book">{pick} <Glyph name="arrow-right" class="icon--arrow" /></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================================================== how it works -->
+  <section class="section section--shell startpath">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">How it works</p>
+      <h2 class="h2 h2--center">From booking to <em>your next step.</em></h2>
+      <Ornament />
+      <ol class="startpath__steps">
+        {
+          process.map((s, i) => (
+            <li>
+              <span class="startpath__top">
+                <span class="startpath__num">0{i + 1}</span>
+              </span>
+              <h3 class="startpath__title">{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======================================================== booking -->
+  <section class="section section--ivory book" id="book" aria-labelledby="book-cal-title">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">Book your call</p>
+      <h2 class="h2 h2--center" id="book-cal-title">Pick a time that <em>suits you.</em></h2>
+      <Ornament />
+      <ul class="book-meta">
+        {
+          meta.map((m) => (
+            <li>
+              <Glyph name={m.icon} />
+              {m.label}
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="book-embed">
+        {
+          site.bookingEmbed ? (
+            <Fragment set:html={site.bookingEmbed} />
+          ) : site.calendarUrl ? (
+            <iframe class="calendar-frame" src={site.calendarUrl} title="Book a free clarity call" loading="lazy" />
+          ) : (
+            <div class="calendar-empty">
+              <span class="offer-card__icon">
+                <Glyph name="calendar" />
+              </span>
+              <h3 class="h3">The calendar is being set up.</h3>
+              <p>In the meantime, send me a message and I will share a time that suits your time zone.</p>
+              <p class="btn-row btn-row--center">
+                <a class="btn btn--forest" href={site.instagram} target="_blank" rel="noopener noreferrer">
+                  <Glyph name="instagram" /> Message on Instagram
+                </a>
+                {site.email && <a class="btn btn--outline" href={`mailto:${site.email}`}>Email me</a>}
+              </p>
+            </div>
+          )
+        }
+      </div>
+      <p class="service__note">If it is not a fit, I will say so on the call.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ fit -->
+  <section class="section section--white fit">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">Before you book</p>
+      <h2 class="h2 h2--center">Who this call is <em>for.</em></h2>
+      <Ornament />
+      <div class="fit__grid">
+        <div class="fit-card">
+          <h3 class="fit-card__title">A good fit if:</h3>
+          <ul class="tick-list">
+            {
+              fit.yes.map((t) => (
+                <li>
+                  <Glyph name="check" />
+                  {t}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="fit-card fit-card--no">
+          <h3 class="fit-card__title">Not the right time if:</h3>
+          <ul class="tick-list">
+            {
+              fit.no.map((t) => (
+                <li>
+                  <Glyph name="x" />
+                  {t}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FAQ -->
+  <section class="section section--ivory faq">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow eyebrow--center">FAQ</p>
+      <h2 class="h2 h2--center">Before you <em>pick a time.</em></h2>
+      <Ornament />
+      <FaqList items={bookFaq} />
+    </div>
+  </section>
+
+  <FinalCall href="#book" label={pick} text="30 minutes, free, in your time zone. You leave with one clear next step either way.">
+    Ready when you are. <em>Pick a time.</em>
+  </FinalCall>
+</BaseLayout>

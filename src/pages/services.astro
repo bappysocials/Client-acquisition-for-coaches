@@ -1,0 +1,234 @@
+---
+// Services. Structure follows Alneya's "Work with me": slim hero, how it usually goes,
+// the detailed service list, the path, who does what, FAQ, final call.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Glyph from '../components/ui/Glyph.astro';
+import Ornament from '../components/ui/Ornament.astro';
+import FaqList from '../components/ui/FaqList.astro';
+import FinalCall from '../components/ui/FinalCall.astro';
+import { methodName, pathSteps, phases, services, servicesFaq, site } from '../data/site';
+
+const jumps = [
+  { label: 'How we work together', href: '#together' },
+  { label: 'The five parts', href: '#parts' },
+  { label: 'The path', href: '#path' },
+];
+---
+
+<BaseLayout
+  title="Services | bappysocials"
+  description="One done-for-you client-acquisition system for coaches: positioning, content, conversations, email and a landing page, built and run together to turn expertise into booked discovery calls."
+>
+  <PageHero
+    eyebrow="Services"
+    subhead="Positioning, content, conversations, email and a landing page fill a calendar best when they run as one path. I can build and run all five for you, or take on just the part you need."
+    jumps={jumps}
+  >
+    One system. <em>Five parts built to work together.</em>
+  </PageHero>
+
+  <!-- ===================================================== how we work together -->
+  <section class="section section--ivory startpath" id="together">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">How we work together</p>
+      <h2 class="h2 h2--center">One engagement, <em>three phases.</em></h2>
+      <Ornament />
+      <p class="lede lede--center">
+        When you take the full system, it is one engagement built in three phases, with all five parts running together from
+        the start. A proposal after the clarity call sets deliverables, timing and price for your case.
+      </p>
+      <ol class="startpath__steps">
+        {
+          phases.map((p, i) => (
+            <li class:list={[i === phases.length - 1 && 'is-dark']}>
+              <span class="startpath__top">
+                <span class="startpath__num">0{i + 1}</span>
+                <span class="startpath__when">{p.when}</span>
+              </span>
+              <h3 class="startpath__title">{p.name}</h3>
+              <p>{p.what}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <!-- TODO: add public starting prices here if you want them shown -->
+      <p class="startpath__note">
+        <Glyph name="check" />
+        <span><b>Pricing:</b> one monthly fee for the full system, or a separate price for a single part. Both are set around your scope.</span>
+      </p>
+      <div class="startpath__uncover">
+        <h3 class="h4">{methodName}: the path your prospect walks</h3>
+        <div class="web web--light web--five">
+          <svg class="web__wave" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,130 C50,165 80,165 120,165 C240,165 240,72 360,72 C480,72 480,165 600,165 C720,165 720,72 840,72 C960,72 960,165 1080,165 C1130,165 1170,140 1200,118" />
+          </svg>
+          <svg class="web__wave web__wave--echo" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
+            <!-- mirror image of the main line, crossing it halfway between steps -->
+            <path d="M0,107 C50,72 80,72 120,72 C240,72 240,165 360,165 C480,165 480,72 600,72 C720,72 720,165 840,165 C960,165 960,72 1080,72 C1130,72 1170,97 1200,119" />
+          </svg>
+          <ol class="web__words">
+            {
+              pathSteps.map((s, i) => (
+                <li style={`--i:${i}`}>
+                  <span class="web__w">
+                    <span class="web__letter" aria-hidden="true">{s.charAt(0)}</span>
+                    <span class="u-visually-hidden">Step {i + 1}: </span>
+                    {s}
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+        <p class="web__cap">Each step hands people on to the next one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ the five parts -->
+  <section class="section section--shell service-list" id="parts">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">The five parts</p>
+      <h2 class="h2 h2--center">What each part <em>builds and runs.</em></h2>
+      <Ornament />
+
+      {
+        services.map((s, i) => (
+          <article class="service" id={s.id}>
+            <div class="service__head">
+              <span class="service__icon">
+                <Glyph name={s.icon} />
+              </span>
+              <div>
+                <p class="service__kicker">Part {i + 1} of {services.length}</p>
+                <h3 class="service__title">{s.name}</h3>
+              </div>
+            </div>
+
+            <div class="service__body">
+              <div>
+                <h4 class="service__sub">The problem it solves</h4>
+                <p class="service__lede">{s.leak}</p>
+                <h4 class="service__sub">What is included</h4>
+                <ul class="tick-list">
+                  {s.included.map((item) => (
+                    <li>
+                      <Glyph name="check" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <p class="service__link">
+                  <Glyph name="arrow-right" />
+                  <span>
+                    <b>{s.link.label}:</b> {s.link.text}
+                  </span>
+                </p>
+              </div>
+
+              <aside class="service__aside">
+                <dl class="service__facts">
+                  <div>
+                    <dt>You walk away with</dt>
+                    <dd>{s.walkAway}</dd>
+                  </div>
+                  <div>
+                    <dt>What it hands on</dt>
+                    <dd>{s.handsOn}</dd>
+                  </div>
+                  <div>
+                    <dt>Without it</dt>
+                    <dd>{s.breaks}</dd>
+                  </div>
+                </dl>
+                <a class="btn btn--lime btn--block" href={site.bookUrl}>{site.cta}</a>
+                <p class="service__note">Can be hired on its own.</p>
+              </aside>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ===================================================================== the path -->
+  <section class="section section--ivory" id="path">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">The path</p>
+      <h2 class="h2 h2--center">How one part <em>feeds the next.</em></h2>
+      <Ornament />
+      <p class="lede lede--center">Each part hands its result to the next one. Take one out and the path leaks.</p>
+
+      <div class="path-table">
+        <div class="path-table__head">
+          <span>Part</span>
+          <span>What it hands on</span>
+          <span>What breaks without it</span>
+        </div>
+        <ol>
+          {
+            services.map((s, i) => (
+              <li class="path-table__row">
+                <a class="path-table__part" href={`#${s.id}`}>
+                  <span class="path-table__n">{i + 1}</span>
+                  {s.name}
+                </a>
+                <p class="path-table__cell">
+                  <Glyph name="arrow-right" />
+                  <span>
+                    <b>Hands on: </b>
+                    {s.handsOn}
+                  </span>
+                </p>
+                <p class="path-table__cell path-table__cell--muted">
+                  <Glyph name="x" />
+                  <span>
+                    <b>Without it: </b>
+                    {s.breaks}
+                  </span>
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <p class="method__note">I build and run every step. You show up for the calls.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ who does what -->
+  <section class="section section--deep">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">Who does what</p>
+      <h2 class="h2 h2--center">Your part, <em>and mine.</em></h2>
+      <Ornament />
+      <ul class="values__grid">
+        <li class="value-card value-card--lime value-card--big">
+          <p class="h4">I handle</p>
+          <h3 class="value-card__title">Research, positioning, writing, design, publishing, page and email setup, and reviews.</h3>
+        </li>
+        <li class="value-card value-card--big">
+          <p class="h4">You provide</p>
+          <h3 class="value-card__title">Your expertise, client stories, approvals, and showing up well on the calls that result.</h3>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========================================================================== FAQ -->
+  <section class="section section--shell faq">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow eyebrow--center">Services FAQ</p>
+      <h2 class="h2 h2--center">Before we <em>get started.</em></h2>
+      <Ornament />
+      <FaqList items={servicesFaq} />
+    </div>
+  </section>
+
+  <FinalCall
+    text="Book a free 30-minute clarity call. We will find where people drop off between seeing your post and booking a call, and plan the system around it."
+  >
+    Want to see how the system fits <em>your practice?</em>
+  </FinalCall>
+</BaseLayout>

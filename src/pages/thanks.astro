@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Glyph from '../components/ui/Glyph.astro';
+import { site } from '../data/site';
+
+const prep = [
+  'Write one rough sentence: who you help and what changes for them. It does not need to be polished.',
+  'Have your Instagram and LinkedIn handles ready.',
+  'Note what you have already tried to get clients, and what happened.',
+];
+---
+
+<BaseLayout noindex title="You're booked | bappysocials" description="Your clarity call is booked. Here is how to prepare.">
+  <PageHero eyebrow="You're booked" subhead="Check your email for the confirmation and calendar invite.">
+    Here is how to get the most from <em>our call.</em>
+  </PageHero>
+
+  <section class="section section--ivory">
+    <div class="wrap wrap--narrow">
+      <h2 class="h2 h2--center">Before the call, <em>about 10 minutes.</em></h2>
+      <ol class="pain__list" style="margin-top:2.4rem">
+        {
+          prep.map((t, i) => (
+            <li>
+              <span class="pain__num">{i + 1}</span>
+              <span>{t}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="btn-row btn-row--center">
+        <a class="btn btn--forest" href={site.instagram} target="_blank" rel="noopener noreferrer">
+          <Glyph name="instagram" /> Follow me on Instagram
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

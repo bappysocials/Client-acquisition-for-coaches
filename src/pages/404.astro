@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Glyph from '../components/ui/Glyph.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout noindex title="Page not found | bappysocials">
+  <PageHero eyebrow="404" subhead="Let's get you back on the path to booked calls.">
+    This page <em>went missing.</em>
+    <p slot="below" class="btn-row">
+      <a class="btn btn--lime" href={site.bookUrl}>{site.cta} <Glyph name="arrow-right" class="icon--arrow" /></a>
+      <a class="btn btn--ghost-light" href="/">Back to home</a>
+    </p>
+  </PageHero>
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+import { videoReviews } from '../data/site';
+---
+
+{
+  videoReviews.length > 0 && (
+    <ul class="vreviews">
+      {videoReviews.map((v) => (
+        <li class="vreview">
+          <div class="vreview__frame">
+            <video
+              src={v.src}
+              poster={v.poster}
+              controls
+              playsinline
+              preload="none"
+              aria-label={`Video review from ${v.name}`}
+            />
+            <button class="vreview__play" type="button" aria-label={`Play video review from ${v.name}`} hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+            </button>
+          </div>
+          <p class="vreview__who">
+            <span class="vreview__name">{v.name}</span>
+            <span class="vreview__meta">
+              {v.handle ? `${v.handle} · ` : ''}Video review · {v.length}
+            </span>
+          </p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<script>
+  // Clean poster with a play button; native controls appear once playing.
+  // Without JS the videos simply keep their native controls.
+  const vids = Array.from(document.querySelectorAll<HTMLVideoElement>('.vreview video'));
+  vids.forEach((v) => {
+    const btn = v.parentElement?.querySelector<HTMLButtonElement>('.vreview__play');
+    if (!btn) return;
+    v.controls = false;
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      v.controls = true;
+      btn.hidden = true;
+      v.play();
+    });
+    // Only one review plays at a time.
+    v.addEventListener('play', () => vids.forEach((o) => o !== v && o.pause()));
+  });
+</script>

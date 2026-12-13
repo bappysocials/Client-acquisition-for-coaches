@@ -1,0 +1,166 @@
+---
+import '../styles/global.css'; // Tailwind + site.css (see the notes in that file)
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import MobileBar from '../components/layout/MobileBar.astro';
+import Sprite from '../components/ui/Sprite.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  minimal?: boolean; // hides nav, footer links and the mobile booking bar (used on /book/)
+}
+
+const { title = site.title, description = site.description, noindex = false, minimal = false } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : undefined;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.brand,
+  description: site.description,
+  serviceType: 'Done-for-you client acquisition for coaches',
+  founder: { '@type': 'Person', name: site.name, alternateName: site.nickname },
+  areaServed: 'Worldwide',
+  address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+  sameAs: [site.instagram, site.linkedin].filter(Boolean),
+  ...(Astro.site && { url: Astro.site.href }),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#173d2b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+    {
+      site.gaId && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`} />
+          <script is:inline define:vars={{ gaId: site.gaId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', gaId);
+          </script>
+        </>
+      )
+    }
+  </head>
+  <body class:list={[!minimal && 'has-mobile-bar']}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Sprite />
+    <Header minimal={minimal} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer minimal={minimal} />
+    {!minimal && <MobileBar />}
+
+    <script>
+      // Progressive enhancement only: every page works without JavaScript.
+
+      // mobile nav
+      const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+      const nav = document.getElementById('site-nav');
+      if (toggle && nav) {
+        const setNav = (open: boolean) => {
+          toggle.setAttribute('aria-expanded', String(open));
+          nav.classList.toggle('is-open', open);
+          document.body.classList.toggle('nav-open', open);
+        };
+        toggle.addEventListener('click', () => setNav(toggle.getAttribute('aria-expanded') !== 'true'));
+        nav.addEventListener('click', (e) => {
+          if ((e.target as Element).closest('a')) setNav(false);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setNav(false);
+            toggle.focus();
+          }
+        });
+        document.addEventListener('click', (e) => {
+          const t = e.target as Element;
+          if (toggle.getAttribute('aria-expanded') === 'true' && !t.closest('#site-nav') && !t.closest('[data-nav-toggle]')) setNav(false);
+        });
+      }
+
+      // header shadow on scroll
+      const header = document.querySelector('[data-header]');
+      if (header) {
+        const onScroll = () => header.classList.toggle('is-stuck', window.scrollY > 24);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+
+      // work-sample carousel
+      const press = document.querySelector('[data-press]');
+      if (press) {
+        const slides = Array.from(press.querySelectorAll<HTMLElement>('[data-press-slide]'));
+        const counters = Array.from(press.querySelectorAll('[data-press-count]'));
+        let index = Math.max(0, slides.findIndex((s) => s.classList.contains('is-current')));
+        const show = (next: number) => {
+          index = (next + slides.length) % slides.length;
+          slides.forEach((slide, i) => {
+            const current = i === index;
+            slide.classList.toggle('is-current', current);
+            slide.querySelectorAll<HTMLElement>('a, button').forEach((el) => (el.tabIndex = current ? 0 : -1));
+          });
+          counters.forEach((c) => (c.textContent = `${index + 1} / ${slides.length}`));
+        };
+        press.addEventListener('click', (e) => {
+          const t = e.target as Element;
+          if (t.closest('[data-press-prev]')) show(index - 1);
+          else if (t.closest('[data-press-next]')) show(index + 1);
+        });
+        show(index);
+      }
+
+      // reveal sections as they scroll in
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const targets = Array.from(document.querySelectorAll('.section > .wrap, .hero__copy'));
+        const reveal = (node: Element) => node.classList.add('is-visible');
+        const observer = new IntersectionObserver(
+          (items) => {
+            items.forEach((item) => {
+              if (!item.isIntersecting) return;
+              reveal(item.target);
+              observer.unobserve(item.target);
+            });
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.02 },
+        );
+        targets.forEach((node) => {
+          node.classList.add('reveal');
+          observer.observe(node);
+        });
+        // never leave content hidden if the observer does not fire
+        window.setTimeout(() => targets.forEach(reveal), 2500);
+      }
+    </script>
+  </body>
+</html>

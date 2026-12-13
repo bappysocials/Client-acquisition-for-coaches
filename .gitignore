@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.env
+
+# original full-size videos (web copies are in public/testimonials/)
+video-source/

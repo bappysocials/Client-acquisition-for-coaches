@@ -1,0 +1,466 @@
+---
+// Home. Section order follows the Alneya structure: hero, strip, pain, thread, method,
+// offers, story, fit/quotes, carousel, how it works, FAQ, final call.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Glyph from '../components/ui/Glyph.astro';
+import Ornament from '../components/ui/Ornament.astro';
+import VideoReviews from '../components/VideoReviews.astro';
+import FaqList from '../components/ui/FaqList.astro';
+import FinalCall from '../components/ui/FinalCall.astro';
+import {
+  fit,
+  funnel,
+  homeFaq,
+  methodName,
+  problems,
+  services,
+  site,
+  stats,
+  steps,
+  reviews,
+  weeklyHours,
+  workSamples,
+} from '../data/site';
+
+const samples = workSamples.filter((w) => w.src);
+const heroImage = site.photo || '/work/post-03.jpg'; // TODO: placeholder until your own photo is set in site.ts
+const method = funnel.map((f) => ({ ...f, service: services.find((s) => s.id === f.serviceId) }));
+const [, clients, projects, reviews] = stats;
+const platforms = [
+  { label: 'Instagram', icon: 'instagram' },
+  { label: 'LinkedIn', icon: 'linkedin' },
+  { label: 'Email nurture', icon: 'mail' },
+  { label: 'Landing pages', icon: 'layout' },
+  { label: 'Quiz pages', icon: 'magnet' },
+];
+const pathWords = ['posts', 'profile', 'lead magnet', 'emails', 'DMs', 'calls', 'clients'];
+---
+
+<BaseLayout>
+  <!-- ============================================================ hero -->
+  <section class="section hero" aria-labelledby="hero-title">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Done-for-you client acquisition for coaches</p>
+        <h1 class="h1 hero__title" id="hero-title">
+          <span class="hero__ln">Turn your coaching expertise into</span>
+          <em class="hero__ln">booked discovery calls.</em>
+        </h1>
+        <p class="lede hero__lede">
+          I build and run the Instagram, LinkedIn and email system that attracts the right people, captures their details, and
+          turns them into discovery calls with the clients you actually want. You stop depending on referrals and start
+          choosing who you work with.
+        </p>
+        <div class="hero__ctas">
+          <a class="btn btn--lime" href={site.bookUrl}>{site.cta} <Glyph name="arrow-right" class="icon--arrow" /></a>
+          <a class="link-underline" href="#method">How {methodName} works</a>
+        </div>
+
+        <a class="hero__proof" href="/work/">
+          <span class="hero__covers" aria-hidden="true">
+            {samples.slice(0, 3).map((w) => <img src={w.src} width="42" height="54" alt="" loading="lazy" />)}
+          </span>
+          <span class="hero__proof-t">
+            <strong>See the work</strong>
+            <span>Carousels, reels, landing pages and emails</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="hero__art">
+        <figure class="hero__photo">
+          <img
+            src={heroImage}
+            alt={site.photo ? `${site.name}, founder of ${site.brand}` : 'An Instagram carousel post from the bappysocials account'}
+            width="1080"
+            height="1350"
+            fetchpriority="high"
+          />
+        </figure>
+        <a class="hero__seal" href={site.bookUrl} aria-label={site.cta}>
+          <svg class="hero__seal-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="seal-arc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs>
+            <text><textPath href="#seal-arc" startOffset="0">Free clarity call · 30 minutes · your time zone · </textPath></text>
+          </svg>
+          <span class="hero__seal-mark" aria-hidden="true"><Glyph name="calendar" class="icon--lg" /></span>
+        </a>
+        <div class="hero__card">
+          <span class="hero__card-stars" aria-hidden="true">
+            {[1, 2, 3, 4, 5].map(() => <Glyph name="star" />)}
+          </span>
+          <p>{reviews.value} five-star reviews</p>
+          <span class="hero__card-sub">from {projects.value} freelance projects</span>
+        </div>
+      </div>
+    </div>
+
+    <ul class="hero__facts wrap">
+      {
+        [stats[0], clients, projects].map((s) => (
+          <li>
+            <strong>{s.value}</strong>
+            <span>{s.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- ========================================================== strip -->
+  <section class="section section--shell press-strip">
+    <div class="wrap press-strip__inner">
+      <p class="press-strip__label">What I build on</p>
+      <ul class="press-logos">
+        {
+          platforms.map((p) => (
+            <li>
+              <Glyph name={p.icon} />
+              {p.label}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- =========================================================== pain -->
+  <section class="section section--shell pain" id="is-this-you">
+    <div class="wrap pain__grid">
+      <div>
+        <p class="eyebrow">Sound familiar?</p>
+        <h2 class="h2 pain__title">Good at coaching. <em>Hard to find.</em></h2>
+        <p class="pain__turn">If any of these sound familiar, the gap is not your skill.</p>
+      </div>
+      <div>
+        <ol class="pain__list">
+          {
+            problems.map((p, i) => (
+              <li>
+                <span class="pain__num">0{i + 1}</span>
+                <span>{p}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="pain__explain">
+          None of this means your coaching is weak. It means nothing turns the people who see your posts into people who
+          book a call with you. That is what I build.
+        </p>
+        <p class="btn-row">
+          <a class="btn btn--lime" href={site.bookUrl}>{site.cta} <Glyph name="arrow-right" class="icon--arrow" /></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= thread -->
+  <section class="section thread" aria-labelledby="thread-title">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">How I see it</p>
+      <h2 class="h2 h2--center thread__title" id="thread-title">
+        <span>Most coaches see five separate tasks.</span>
+        <em>I see one path.</em>
+      </h2>
+
+      <div class="web">
+        <svg class="web__wave" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
+          <!-- passes through the centre of every label: x = 6% + i*14.6%, y = low 164 / high 73 -->
+          <path d="M0,128 C30,152 45,164 72,164 C159.5,164 159.5,73 247,73 C334.5,73 334.5,164 422,164 C510,164 510,73 598,73 C685.5,73 685.5,164 773,164 C860.5,164 860.5,73 948,73 C1035.5,73 1035.5,164 1123,164 C1160,164 1180,152 1200,128" />
+        </svg>
+        <svg class="web__wave web__wave--echo" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
+          <!-- mirror image, crossing the main line between labels -->
+          <path d="M0,109 C30,85 45,73 72,73 C159.5,73 159.5,164 247,164 C334.5,164 334.5,73 422,73 C510,73 510,164 598,164 C685.5,164 685.5,73 773,73 C860.5,73 860.5,164 948,164 C1035.5,164 1035.5,73 1123,73 C1160,73 1180,85 1200,109" />
+        </svg>
+        <ul class="web__words">
+          {
+            pathWords.map((w, i) => (
+              <li style={`--i:${i}`}>
+                <span class="web__w"><span class="web__your">your </span>{w}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <p class="web__cap">Each step hands people on to the next one.</p>
+
+      <div class="thread__foot">
+        <p class="thread__quote">Fix the step where people drop off, <em>and the path starts to fill.</em></p>
+        <p class="thread__body">
+          Likes and followers stall when there is no next step. I look at where people leave between seeing your post and
+          booking a call, then build and run every step so each one points to the next.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= method -->
+  <section class="section section--sage method" id="method">
+    <div class="wrap">
+      <div class="aura">
+        <p class="eyebrow eyebrow--center">My method</p>
+        <h2 class="h2 h2--center">{methodName}</h2>
+        <Ornament />
+        <p class="lede lede--center">
+          Five steps from a stranger reading your post to a new client starting with you. More followers on their own do not
+          fill your calendar, so I build every step and run it for you.
+        </p>
+      </div>
+
+      <ol class="method__steps">
+        {
+          method.map((f, i) => (
+            <li class:list={['method__step', !f.service && 'method__step--last']}>
+              <span class="method__disc" aria-hidden="true">{f.step.charAt(0)}</span>
+              <span class="method__n">Step {i + 1}</span>
+              <h3 class="method__name">{f.step}</h3>
+              {!f.service && <p class="method__label">The point of every step before it</p>}
+              <p class="method__text">{f.text}</p>
+              <p class="method__run">
+                Run by{' '}
+                {f.service ? (
+                  <a href={`/services/#${f.service.id}`}>
+                    {f.service.name} <Glyph name="arrow-right" class="icon--arrow" />
+                  </a>
+                ) : (
+                  <strong>you</strong>
+                )}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="method__note">
+        <a href="/services/#positioning">Positioning Sprint</a> sits under every step: one clear message used in every post,
+        page, email and DM. Hire all five parts, or only the one you need.
+      </p>
+      <p class="btn-row btn-row--center">
+        <a class="btn btn--lime" href={site.bookUrl}>{site.cta} <Glyph name="arrow-right" class="icon--arrow" /></a>
+        <a class="btn btn--outline" href="/services/">See every service</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================= offers -->
+  <section class="section section--shell offers">
+    <div class="wrap">
+      <div class="aura">
+        <p class="eyebrow eyebrow--center">Services</p>
+        <h2 class="h2 h2--center">Five parts.</h2>
+        <Ornament />
+        <p class="lede lede--center">
+          Positioning, content, conversations, email and a landing page fill a calendar best when they run as one path. I
+          can build and run all five for you, or take on just the part you need.
+        </p>
+      </div>
+      <ul class="offers__grid">
+        {
+          services.map((s, i) => (
+            <li class="offer-card">
+              <div class="offer-card__body">
+                <span class="offer-card__icon">
+                  <Glyph name={s.icon} />
+                </span>
+                <p class="offer-card__kicker">Part {i + 1} of {services.length}</p>
+                <h3 class="offer-card__title">{s.name}</h3>
+                <p>{s.short}</p>
+                <a class="link-arrow" href={`/services/#${s.id}`}>
+                  Explore <Glyph name="arrow-right" class="icon--arrow" />
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="btn-row btn-row--center">
+        <a class="btn btn--outline" href="/services/">See what each part includes</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================== story -->
+  <section class="section story">
+    <div class="wrap story__grid">
+      <figure class="story__media">
+        {
+          site.photo ? (
+            <img src={site.photo} alt={`${site.name}, founder of ${site.brand}`} width="600" height="750" loading="lazy" />
+          ) : (
+            <div class="hero__initials" role="img" aria-label={site.name}>AH</div>
+          )
+        }
+      </figure>
+      <div>
+        <p class="eyebrow">My story</p>
+        <h2 class="h2">Hi, I'm Alamgir. Most people call me <em>Bappy.</em></h2>
+        <p>
+          I have worked in online marketing since 2016, and since 2020 I have completed {projects.value} projects for
+          {clients.value} clients on Fiverr from Dhaka, Bangladesh, most of them focused on Instagram growth and engagement.
+        </p>
+        <p>
+          Today I build the full system that turns a coach's expertise into booked calls, and I keep the process simple and
+          low-pressure.
+        </p>
+        <p class="btn-row">
+          <a class="btn btn--lime" href="/about/">Read my story <Glyph name="arrow-right" class="icon--arrow" /></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ fit -->
+  <section class="section section--ivory fit">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">Before you book</p>
+      <h2 class="h2 h2--center">Who this is <em>for.</em></h2>
+      <Ornament />
+      <div class="fit__grid">
+        <div class="fit-card">
+          <h3 class="fit-card__title">A good fit if:</h3>
+          <ul class="tick-list">
+            {
+              fit.yes.map((t) => (
+                <li>
+                  <Glyph name="check" />
+                  {t}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="fit-card fit-card--no">
+          <h3 class="fit-card__title">Not the right time if:</h3>
+          <ul class="tick-list">
+            {
+              fit.no.map((t) => (
+                <li>
+                  <Glyph name="x" />
+                  {t}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================== testimonials (hidden until you add real ones) -->
+  {
+    reviews.length > 0 && (
+      <section class="section section--ivory quotes">
+        <div class="wrap">
+          <p class="eyebrow eyebrow--center">From my clients</p>
+          <h2 class="h2 h2--center">What changes afterwards</h2>
+          <Ornament />
+          <VideoReviews />
+          <p class="reviews__label">Reviews on Fiverr</p>
+          <ul class="reviews">
+            {reviews.slice(0, 6).map((r) => (
+              <li class="review-shot">
+                <img src={r.src} alt={r.alt} width={r.w} height={r.h} loading="lazy" decoding="async" />
+              </li>
+            ))}
+          </ul>
+          {reviews.length > 6 && (
+            <p class="btn-row btn-row--center">
+              <a class="btn btn--outline" href="/work/#reviews">See all {reviews.length} reviews</a>
+            </p>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- ======================================================= carousel -->
+  {
+    samples.length > 0 && (
+      <section class="section section--white press" id="samples">
+        <div class="wrap">
+          <div class="press-carousel" data-press aria-roledescription="carousel" aria-label="Work samples">
+            <div class="press-carousel__slides" aria-live="polite">
+              {samples.map((w, i) => (
+                <article
+                  class:list={['press-slide', i === 0 && 'is-current']}
+                  data-press-slide
+                  aria-roledescription="slide"
+                  aria-label={`${i + 1} of ${samples.length}`}
+                >
+                  <a class="press__cover" href="/work/" aria-label={w.label}>
+                    <img src={w.src} alt="" width="600" height="800" loading="lazy" />
+                  </a>
+                  <div class="press__copy">
+                    <p class="eyebrow">What the work looks like</p>
+                    <h2 class="press__headline">{w.label}</h2>
+                    <p>A real piece of the system, built for my own brand first.</p>
+                    <div class="press-slide__foot">
+                      <a class="link-arrow" href="/work/">
+                        See the work <Glyph name="arrow-right" class="icon--arrow" />
+                      </a>
+                      <div class="press-nav">
+                        <button class="press-nav__btn" type="button" data-press-prev aria-label="Previous sample">
+                          <Glyph name="arrow-right" />
+                        </button>
+                        <span class="press-nav__count" data-press-count>
+                          {i + 1} / {samples.length}
+                        </span>
+                        <button class="press-nav__btn" type="button" data-press-next aria-label="Next sample">
+                          <Glyph name="arrow-right" />
+                        </button>
+                      </div>
+                    </div>
+                    <p class="press__library">
+                      The record behind the work, and how every project is written up, is on <a href="/work/">the work page</a>.
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- ================================================== how it works -->
+  <section class="section section--shell startpath" id="how-it-works">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">My approach</p>
+      <h2 class="h2 h2--center">What happens <em>after you book.</em></h2>
+      <Ornament />
+      <p class="lede lede--center">
+        About {weeklyHours} hours a week from you: approve the week's posts, send me a voice note with a client story or a
+        question you were asked, and take the calls that get booked. I handle the rest.
+      </p>
+      <ol class="startpath__steps">
+        {
+          steps.map((s, i) => (
+            <li class:list={[i === steps.length - 1 && 'is-dark']}>
+              <span class="startpath__top">
+                <span class="startpath__num">0{i + 1}</span>
+              </span>
+              <h3 class="startpath__title">{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ FAQ -->
+  <section class="section section--ivory faq" id="faq">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow eyebrow--center">FAQ</p>
+      <h2 class="h2 h2--center">Questions coaches <em>ask first.</em></h2>
+      <Ornament />
+      <FaqList items={homeFaq} />
+    </div>
+  </section>
+
+  <FinalCall text="A free 30-minute clarity call. No pressure and no sales script.">
+    Show me your offer. <em>I will show you where the leak is.</em>
+  </FinalCall>
+</BaseLayout>

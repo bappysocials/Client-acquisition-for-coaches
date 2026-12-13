@@ -1,0 +1,163 @@
+---
+// Work. Structure follows Alneya's "Client stories": slim hero, the stories (here: the record,
+// samples and case studies), then the final call.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Glyph from '../components/ui/Glyph.astro';
+import Ornament from '../components/ui/Ornament.astro';
+import VideoReviews from '../components/VideoReviews.astro';
+import FinalCall from '../components/ui/FinalCall.astro';
+import { caseStudies, reviews, site, stats, workSamples } from '../data/site';
+
+const samples = workSamples.filter((w) => w.src);
+const format = [
+  { label: 'Category', text: 'Coaching' },
+  { label: 'Goal', text: 'The business outcome the coach wanted' },
+  { label: 'What I did', text: 'The exact deliverables' },
+  { label: "Client's role", text: 'What the coach supplied, so my work and their expertise stay separate' },
+  { label: 'Result', text: 'One dated number with the time period, plus service tags' },
+];
+---
+
+<BaseLayout
+  title="Work | bappysocials"
+  description="The record behind bappysocials: 10 years in online marketing, 1,400+ clients, and case studies for coaches as results are confirmed."
+>
+  <PageHero
+    eyebrow="Work"
+    subhead="Case studies from my coaching clients appear here as their results are confirmed. Until then, this page shows the record behind the work and exactly how each project is run."
+  >
+    No borrowed numbers. <em>Just the work.</em>
+  </PageHero>
+
+  <!-- ===================================================== the record -->
+  <section class="section section--ivory">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">The record</p>
+      <h2 class="h2 h2--center">Years of <em>client work.</em></h2>
+      <Ornament />
+      <p class="lede lede--center">
+        These come from freelance work on Fiverr since 2020, mostly Instagram organic growth, engagement and content. The coach
+        client-acquisition system is the newest part of that work, and I show its results only when they are confirmed.
+      </p>
+      <ul class="stats__grid">
+        {
+          stats.map((s) => (
+            <li class="stat-card">
+              <strong>{s.value}</strong>
+              <span>{s.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        site.reviewsUrl && (
+          <p class="btn-row btn-row--center">
+            <a class="link-arrow" href={site.reviewsUrl}>
+              Check the reviews yourself <Glyph name="arrow-right" class="icon--arrow" />
+            </a>
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- ======================================================== samples -->
+  <section class="section section--shell" id="samples">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center">What the work looks like</p>
+      <h2 class="h2 h2--center">Samples from my own <em>accounts and pages.</em></h2>
+      <Ornament />
+      <p class="lede lede--center">Real pieces of the system, built for my own brand first.</p>
+      <ul class="library__grid">
+        {
+          samples.map((w) => (
+            <li class="entry">
+              <img src={w.src} alt={w.label} width="600" height="800" loading="lazy" decoding="async" />
+              <div class="entry__body">
+                <p class="entry__title">{w.label}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================================================ how every project is run -->
+  <section class="section section--deep">
+    <div class="wrap split__grid">
+      <div>
+        <p class="eyebrow">How every project is run</p>
+        <h2 class="h2">Every project is written up <em>the same way.</em></h2>
+        <p>When a result is confirmed, it appears on this page in this format.</p>
+        <p class="callout">If a project has no confirmed result yet, it is marked in progress and no result is claimed.</p>
+      </div>
+      <dl class="format">
+        {
+          format.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- ======================================== case studies (hidden until the first one) -->
+  {
+    caseStudies.length > 0 && (
+      <section class="section section--ivory">
+        <div class="wrap">
+          <p class="eyebrow eyebrow--center">Case studies</p>
+          <h2 class="h2 h2--center">
+            Client <em>results.</em>
+          </h2>
+          <Ornament />
+          <ul class="values__grid">
+            {caseStudies.map((c) => (
+              <li class="value-card">
+                <p class="h4">Coaching</p>
+                <h3 class="value-card__title">{c.title}</h3>
+                <p><b>Goal:</b> {c.goal}</p>
+                <p><b>What I did:</b> {c.did}</p>
+                <p><b>Client's role:</b> {c.clientRole}</p>
+                <p><b>Result:</b> {c.result ?? 'In progress. No result is claimed yet.'}</p>
+                <p>{c.tags.join(' · ')}</p>
+              </li>
+            ))}
+          </ul>
+          <p class="method__note">Results differ from coach to coach. A past result is not a promise for yours.</p>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- ======================================== testimonials (hidden until you add real ones) -->
+  {
+    reviews.length > 0 && (
+      <section class="section section--ivory quotes" id="reviews">
+        <div class="wrap">
+          <p class="eyebrow eyebrow--center">Client stories</p>
+          <h2 class="h2 h2--center">In their own words</h2>
+          <Ornament />
+          <VideoReviews />
+          <p class="reviews__label">Reviews on Fiverr</p>
+          <ul class="reviews">
+            {reviews.map((r) => (
+              <li class="review-shot">
+                <img src={r.src} alt={r.alt} width={r.w} height={r.h} loading="lazy" decoding="async" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <FinalCall text="A free 30-minute clarity call. We look at your offer and where you lose potential clients.">
+    Want your results on this <em>page next?</em>
+  </FinalCall>
+</BaseLayout>

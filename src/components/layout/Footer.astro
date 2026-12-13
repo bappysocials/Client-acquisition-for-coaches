@@ -1,0 +1,92 @@
+---
+import Logo from './Logo.astro';
+import Glyph from '../ui/Glyph.astro';
+import { nav, services, site } from '../../data/site';
+
+interface Props {
+  minimal?: boolean;
+}
+const { minimal = false } = Astro.props;
+const year = new Date().getFullYear();
+
+const social = [
+  { label: 'Instagram', href: site.instagram, icon: 'instagram' },
+  { label: 'LinkedIn', href: site.linkedin, icon: 'linkedin' },
+  { label: site.email, href: site.email ? `mailto:${site.email}` : '', icon: 'mail' },
+].filter((c) => c.href);
+---
+
+<footer class="site-footer">
+  {
+    !minimal && (
+      <div class="wrap site-footer__grid">
+        <div>
+          <Logo footer />
+          <p class="site-footer__tagline">
+            {site.brand} builds and runs done-for-you client-acquisition systems for coaches: Instagram, LinkedIn and email,
+            from first impression to booked call.
+          </p>
+          <p class="site-footer__place">
+            <Glyph name="pin" /> {site.location}
+          </p>
+          <ul class="social" aria-label="Social links">
+            {social.map((c) => (
+              <li>
+                <a
+                  href={c.href}
+                  target={c.href.startsWith('http') ? '_blank' : undefined}
+                  rel={c.href.startsWith('http') ? 'me noopener noreferrer' : undefined}
+                >
+                  <Glyph name={c.icon} />
+                  <span class="u-visually-hidden">{c.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <nav class="site-footer__col" aria-label="Explore">
+          <h2 class="site-footer__title">Explore</h2>
+          <ul>
+            <li><a href="/">Home</a></li>
+            {nav.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav class="site-footer__col" aria-label="Services">
+          <h2 class="site-footer__title">Services</h2>
+          <ul>
+            {services.map((s) => (
+              <li>
+                <a href={`/services/#${s.id}`}>{s.name}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="site-footer__col">
+          <h2 class="site-footer__title">Get in touch</h2>
+          <ul>
+            {site.email && (
+              <li>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </li>
+            )}
+            <li><a class="is-cta" href={site.bookUrl}>{site.cta}</a></li>
+          </ul>
+        </div>
+      </div>
+    )
+  }
+
+  <div class="wrap site-footer__bar">
+    <p>© {year} {site.brand}. Results vary. No guarantee of followers, leads or clients.</p>
+    <p>
+      <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a>
+    </p>
+  </div>
+</footer>

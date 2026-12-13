@@ -1,0 +1,59 @@
+/* =========================================================================
+   Entry stylesheet: Tailwind CSS v4 + the existing site styles.
+
+   - site.css (the current design) sits in the `components` layer, so the
+     pages look exactly as before.
+   - Tailwind utilities sit in the later `utilities` layer, so a utility class
+     always wins when you add one. Use them for anything new.
+   - Tailwind's Preflight reset is left out on purpose: site.css has its own
+     base styles, and Preflight would change the existing pages.
+
+   Brand tokens are mapped below, so Tailwind classes use the same colours and
+   fonts as the rest of the site, for example:
+     bg-forest  text-lime  bg-paper  text-ink-soft  border-line
+     font-heading  font-sans  rounded-card  shadow-card  shadow-lift
+   Tailwind's own breakpoints (sm md lg xl) work as usual for responsive work.
+   ========================================================================= */
+
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import './site.css' layer(components);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* `inline` = utilities read the site.css variables directly (one source of truth). */
+@theme inline {
+  --color-forest-950: var(--forest-950);
+  --color-forest: var(--forest);
+  --color-forest-700: var(--forest-700);
+  --color-forest-500: var(--forest-500);
+  --color-forest-300: var(--forest-300);
+  --color-forest-200: var(--forest-200);
+
+  --color-lime: var(--lime);
+  --color-lime-dark: var(--lime-d);
+  --color-lime-light: var(--lime-l);
+  --color-lime-100: var(--lime-100);
+
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-veil: var(--veil);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-soft: var(--on-dark-soft);
+  --color-accent-ink: var(--accent-ink);
+
+  --font-heading: var(--font-display);
+  --font-sans: var(--font-body);
+
+  --radius-card: var(--r-lg);
+  --shadow-card: var(--shadow-sm);
+  --shadow-lift: var(--shadow-md);
+  --shadow-glow: var(--shadow-lime);
+}

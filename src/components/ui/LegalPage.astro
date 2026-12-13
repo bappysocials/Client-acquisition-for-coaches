@@ -1,0 +1,23 @@
+---
+// Shared layout for legal pages. Content goes in the default slot as <section><h2/><p/></section> blocks.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  updated: string;
+}
+const { title, description, updated } = Astro.props;
+---
+
+<BaseLayout title={`${title} | bappysocials`} description={description}>
+  <PageHero eyebrow="Legal" subhead={`Last updated: ${updated}`}>{title}</PageHero>
+  <section class="section section--ivory">
+    <div class="wrap">
+      <div class="legal">
+        <slot />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+// TODO: starter text. Have a lawyer review it; payment, refund and governing-law terms must match your real practice.
+import LegalPage from '../components/ui/LegalPage.astro';
+import { site } from '../data/site';
+---
+
+<LegalPage title="Terms" description={`The terms that apply to ${site.brand} services.`} updated="6 December 2026">
+  <section>
+    <h2>Services</h2>
+    <p>
+      {site.brand} provides done-for-you client-acquisition services for coaches. What each project includes, its timing and
+      its price are set in a written proposal that you accept before work starts. The proposal takes priority over this page
+      where they differ.
+    </p>
+  </section>
+  <section>
+    <h2>No guaranteed results</h2>
+    <p>I do not guarantee followers, leads, calls, clients or revenue. Results depend on many things outside my control, including your offer, your price, your market and how quickly you follow up.</p>
+  </section>
+  <section>
+    <h2>Your responsibilities</h2>
+    <ul>
+      <li>Share the information, client stories and access needed for the work.</li>
+      <li>Review and approve work within the time agreed in the proposal.</li>
+      <li>Make sure anything you supply, such as testimonials or images, is yours to use.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Payment and refunds</h2>
+    <p>Payment terms, due dates and any refund conditions are stated in your proposal. Work may pause if a payment is overdue.</p>
+  </section>
+  <section>
+    <h2>Ownership</h2>
+    <p>Once paid in full, you own the final deliverables created for you. I may show non-confidential samples in my portfolio unless you ask me not to.</p>
+  </section>
+  <section>
+    <h2>Ending the work</h2>
+    <p>Either side can end ongoing work with written notice, as set in the proposal. Work completed up to the end date is paid for.</p>
+  </section>
+  <section>
+    <h2>Limit of liability</h2>
+    <p>To the extent the law allows, my total liability for any claim is limited to the fees you paid for the service the claim relates to.</p>
+  </section>
+  <section>
+    <h2>Governing law</h2>
+    <p>These terms are governed by the laws of Bangladesh.</p>
+  </section>
+  <section>
+    <h2>Contact</h2>
+    <p>Questions about these terms? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </section>
+</LegalPage>

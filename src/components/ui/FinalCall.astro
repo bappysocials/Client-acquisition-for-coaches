@@ -1,0 +1,27 @@
+---
+// Closing call to action on the forest band. Headline in the default slot (accent line in <em>).
+import Ornament from './Ornament.astro';
+import Glyph from './Glyph.astro';
+import { site } from '../../data/site';
+
+interface Props {
+  text: string;
+  secondary?: { label: string; href: string } | false;
+  href?: string; // defaults to the booking page; /book/ itself passes '#book'
+  label?: string;
+}
+const { text, secondary = false, href = site.bookUrl, label = site.cta } = Astro.props;
+---
+
+<section class="section final" aria-labelledby="final-title">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap final__in">
+    <h2 class="h2 h2--center" id="final-title"><slot /></h2>
+    <Ornament />
+    <p class="lede lede--center">{text}</p>
+    <p class="btn-row btn-row--center">
+      <a class="btn btn--lime" href={href}>{label} <Glyph name="arrow-right" class="icon--arrow" /></a>
+      {secondary && <a class="btn btn--ghost-light" href={secondary.href}>{secondary.label}</a>}
+    </p>
+  </div>
+</section>

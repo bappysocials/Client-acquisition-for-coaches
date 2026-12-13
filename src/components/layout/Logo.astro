@@ -1,0 +1,16 @@
+---
+// Wordmark with a lime monogram tile.
+interface Props {
+  footer?: boolean;
+}
+const { footer = false } = Astro.props;
+const wordmark = 'BappySocials';
+---
+
+<a class:list={['brand', footer && 'brand--footer']} href="/" aria-label={`${wordmark}, home`}>
+  <span class="brand__mark" aria-hidden="true">b</span>
+  <span class="brand__text">
+    <span class="brand__name">{wordmark}</span>
+    <span class="brand__sub">Client acquisition for coaches</span>
+  </span>
+</a>
