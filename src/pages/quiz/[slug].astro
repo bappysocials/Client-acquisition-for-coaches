@@ -1,0 +1,17 @@
+---
+// Lead-magnet quizzes: /quiz/client-blocker/, /quiz/coach-brand-type/, /quiz/content-gap/
+// Unlisted: not in the menu or sitemap, and noindex. Share the links from Instagram, LinkedIn and email.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Quiz from '../../components/Quiz.astro';
+import { quizzes, type Quiz as QuizData } from '../../data/quizzes';
+
+export function getStaticPaths() {
+  return quizzes.map((quiz) => ({ params: { slug: quiz.slug }, props: { quiz } }));
+}
+
+const { quiz } = Astro.props as { quiz: QuizData };
+---
+
+<BaseLayout minimal noindex title={quiz.metaTitle} description={quiz.description}>
+  <Quiz quiz={quiz} />
+</BaseLayout>

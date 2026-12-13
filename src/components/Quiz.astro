@@ -1,0 +1,283 @@
+---
+// One reusable quiz: questions -> email gate -> result. Built with Tailwind (brand tokens from global.css).
+// Works without a page reload; data comes from src/data/quizzes.ts.
+import type { Quiz } from '../data/quizzes';
+import { site } from '../data/site';
+
+interface Props {
+  quiz: Quiz;
+}
+const { quiz } = Astro.props;
+const igHandle = site.instagramHandle.replace(/^@/, '');
+const config = {
+  questions: quiz.questions,
+  results: quiz.results,
+  formAction: site.quizFormAction,
+  slug: quiz.slug,
+  bookUrl: site.bookUrl,
+  cta: site.cta,
+  dmUrl: `https://ig.me/m/${igHandle}`,
+  next: quiz.next ?? null,
+};
+
+const btnLime =
+  'inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 bg-lime px-7 py-4 text-base font-bold text-forest-950 shadow-glow transition hover:-translate-y-0.5 hover:bg-lime-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-forest';
+const input =
+  'block w-full rounded-xl border-[1.5px] border-solid border-line bg-white px-4 py-3.5 text-base text-ink outline-none transition focus:border-forest focus:ring-4 focus:ring-forest/10';
+---
+
+<section class="min-h-[calc(100vh-5rem)] bg-mist px-4 py-12 sm:py-16" data-quiz>
+  <div class="mx-auto w-full max-w-2xl">
+    <header class="mb-8 text-center">
+      <p class="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-forest">Free 2-minute quiz</p>
+      <h1 class="font-heading text-[clamp(1.9rem,5vw,2.75rem)] leading-[1.1] font-bold tracking-tight text-ink">
+        {quiz.heading}
+      </h1>
+      <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">{quiz.intro}</p>
+    </header>
+
+    <div class="rounded-card border border-solid border-line-soft bg-white p-6 shadow-lift sm:p-10">
+      <!-- QUESTIONS -->
+      <div data-screen="quiz">
+        <div class="mb-7 flex gap-1.5" data-progress aria-hidden="true">
+          {quiz.questions.map(() => <span class="h-1.5 flex-1 rounded-full bg-line-soft transition-colors duration-300" />)}
+        </div>
+        <div aria-live="polite">
+          <p class="mb-1.5 text-sm font-semibold text-ink-faint" data-count></p>
+          <h2 class="mb-6 font-heading text-xl leading-snug font-semibold text-ink sm:text-2xl" data-question></h2>
+        </div>
+        <div class="grid gap-2.5" data-options></div>
+        <div class="mt-5 min-h-6">
+          <button
+            type="button"
+            class="invisible cursor-pointer border-0 bg-transparent p-0 text-sm font-semibold text-ink-faint hover:text-forest"
+            data-back>&larr; Back</button>
+        </div>
+      </div>
+
+      <!-- EMAIL GATE -->
+      <div data-screen="gate" hidden>
+        <p class="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-forest">Almost there</p>
+        <h2 class="font-heading text-2xl font-bold text-ink">{quiz.gateHeading}</h2>
+        <p class="mt-2 text-[0.95rem] text-ink-soft">{quiz.gateText}</p>
+        <form class="mt-6 grid gap-4" data-gate>
+          <div class="grid gap-1.5">
+            <label for={`${quiz.slug}-name`} class="text-sm font-semibold text-ink">First name</label>
+            <input id={`${quiz.slug}-name`} name="name" required autocomplete="given-name" placeholder="Your name" class={input} />
+          </div>
+          <div class="grid gap-1.5">
+            <label for={`${quiz.slug}-email`} class="text-sm font-semibold text-ink">Email</label>
+            <input
+              id={`${quiz.slug}-email`}
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="you@email.com"
+              class={input}
+            />
+          </div>
+          <button type="submit" class:list={[btnLime, 'mt-2']}>Show my result &rarr;</button>
+        </form>
+        <p class="mt-4 text-[0.82rem] leading-relaxed text-ink-faint">
+          {quiz.gateNote} See the <a href="/privacy-policy/" class="font-semibold text-forest underline">privacy policy</a>.
+        </p>
+      </div>
+
+      <!-- RESULT (filled in by the script) -->
+      <div data-screen="result" hidden tabindex="-1" class="outline-none">
+        <span class="mb-4 inline-block rounded-full bg-lime px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-forest-950">
+          Your result
+        </span>
+        <h2 class="font-heading text-[1.65rem] leading-tight font-bold text-ink" data-r-title></h2>
+        <p class="mt-4 leading-relaxed text-ink-soft" data-r-body></p>
+
+        <div class="mt-5 rounded-2xl border border-solid border-[#ecdfb8] bg-[#fbf7ec] p-5" data-r-watch-box hidden>
+          <h3 class="font-heading text-base font-bold text-[#7a5f12]">Watch out for</h3>
+          <p class="mt-1.5 text-[0.95rem] leading-relaxed text-ink" data-r-watch></p>
+        </div>
+
+        <div class="mt-5 rounded-2xl border border-solid border-lime-light bg-lime-100 p-5">
+          <h3 class="font-heading text-base font-bold text-forest" data-r-fix-title></h3>
+          <p class="mt-1.5 text-[0.95rem] leading-relaxed text-ink" data-r-fix></p>
+        </div>
+        <p class="mt-4 font-semibold text-forest" data-r-note hidden></p>
+
+        <div class="mt-6 rounded-2xl bg-forest p-6 text-center sm:p-7">
+          <p class="text-[0.95rem] text-on-dark" data-r-lead></p>
+          <div data-r-dm hidden>
+            <a
+              class="mt-3 inline-block rounded-lg bg-lime/15 px-4 py-2 font-heading text-lg font-bold text-lime no-underline ring-1 ring-lime/40 hover:bg-lime/25"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-r-dm-link></a>
+            <p class="mt-3 text-sm text-on-dark-soft">or skip straight to a call:</p>
+          </div>
+          <a
+            href={site.bookUrl}
+            class="mt-4 inline-flex items-center gap-2 rounded-xl bg-lime px-6 py-3.5 font-bold text-forest-950 no-underline transition hover:bg-lime-dark"
+            >{site.cta} &rarr;</a>
+        </div>
+
+        <p class="mt-5 text-center text-sm text-ink-faint" data-r-next hidden>
+          <span data-r-next-text></span>
+          <a class="font-semibold text-forest underline" data-r-next-link></a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-quiz-config set:html={JSON.stringify(config)} />
+</section>
+
+<script>
+  type Option = { key: string; text: string };
+  type Result = {
+    title: string;
+    body: string;
+    watch?: string;
+    fixTitle: string;
+    fix: string;
+    note?: string;
+    dmWord?: string;
+    ctaLead: string;
+  };
+  type Config = {
+    questions: { q: string; options: Option[] }[];
+    results: Record<string, Result>;
+    formAction: string;
+    slug: string;
+    dmUrl: string;
+    next: { text: string; label: string; href: string } | null;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((root) => {
+    const cfg: Config = JSON.parse(root.querySelector('[data-quiz-config]')!.textContent || '{}');
+    const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const screens = {
+      quiz: $('[data-screen="quiz"]'),
+      gate: $('[data-screen="gate"]'),
+      result: $('[data-screen="result"]'),
+    };
+    const segs = Array.from(root.querySelectorAll<HTMLElement>('[data-progress] span'));
+    const back = $<HTMLButtonElement>('[data-back]');
+    const answers: string[] = [];
+    let current = 0;
+
+    const show = (name: keyof typeof screens) => {
+      (Object.keys(screens) as (keyof typeof screens)[]).forEach((k) => (screens[k].hidden = k !== name));
+    };
+
+    // current question = lime, answered = forest, still to come = light
+    const paintProgress = () =>
+      segs.forEach((s, i) => {
+        const state = i === current ? 'bg-lime' : answers[i] ? 'bg-forest' : 'bg-line-soft';
+        ['bg-lime', 'bg-forest', 'bg-line-soft'].forEach((c) => s.classList.toggle(c, c === state));
+      });
+
+    const optionClass =
+      'w-full cursor-pointer rounded-xl border-[1.5px] border-solid border-line bg-white px-4.5 py-3.5 text-left text-[0.98rem] leading-snug text-ink transition hover:border-forest hover:bg-lime-100 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-forest';
+
+    const render = () => {
+      const q = cfg.questions[current];
+      $('[data-count]').textContent = `Question ${current + 1} of ${cfg.questions.length}`;
+      $('[data-question]').textContent = q.q;
+      const wrap = $('[data-options]');
+      wrap.replaceChildren(
+        ...q.options.map((o) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = optionClass;
+          if (answers[current] === o.key) b.classList.add('border-forest', 'bg-lime-100', 'font-semibold');
+          b.textContent = o.text;
+          b.addEventListener('click', () => pick(o.key));
+          return b;
+        }),
+      );
+      back.classList.toggle('invisible', current === 0);
+      paintProgress();
+    };
+
+    const pick = (key: string) => {
+      answers[current] = key;
+      paintProgress();
+      setTimeout(() => {
+        if (current < cfg.questions.length - 1) {
+          current++;
+          render();
+          (wrap().firstElementChild as HTMLElement | null)?.focus({ preventScroll: true });
+        } else {
+          show('gate');
+          $<HTMLInputElement>('input[name="name"]').focus();
+        }
+      }, 180);
+    };
+    const wrap = () => $('[data-options]');
+
+    back.addEventListener('click', () => {
+      if (current > 0) {
+        current--;
+        render();
+      }
+    });
+
+    // Most picked key wins; on a tie, the key picked first.
+    const tally = () => {
+      const counts: Record<string, number> = {};
+      answers.forEach((a) => (counts[a] = (counts[a] || 0) + 1));
+      let top = answers[0];
+      for (const a of answers) if (counts[a] > counts[top]) top = a;
+      return top;
+    };
+
+    const fill = (sel: string, text?: string) => {
+      const el = $(sel);
+      el.textContent = text || '';
+      return el;
+    };
+
+    $<HTMLFormElement>('[data-gate]').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.currentTarget as HTMLFormElement;
+      const name = (form.elements.namedItem('name') as HTMLInputElement).value.trim();
+      const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+      const key = tally();
+      const r = cfg.results[key];
+
+      if (cfg.formAction) {
+        // Fire-and-forget to the email tool; the result shows either way.
+        fetch(cfg.formAction, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({ name, email, quiz: cfg.slug, result: key }),
+        }).catch(() => {});
+      }
+
+      fill('[data-r-title]', r.title);
+      fill('[data-r-body]', `${name ? `${name}, ` : ''}${r.body.charAt(0).toLowerCase()}${r.body.slice(1)}`);
+      $('[data-r-watch-box]').hidden = !r.watch;
+      fill('[data-r-watch]', r.watch);
+      fill('[data-r-fix-title]', r.fixTitle);
+      fill('[data-r-fix]', r.fix);
+      fill('[data-r-note]', r.note).hidden = !r.note;
+      fill('[data-r-lead]', r.ctaLead);
+      $('[data-r-dm]').hidden = !r.dmWord;
+      if (r.dmWord) {
+        const dm = fill('[data-r-dm-link]', `DM me "${r.dmWord}" on Instagram`) as HTMLAnchorElement;
+        dm.href = cfg.dmUrl;
+      }
+      $('[data-r-next]').hidden = !cfg.next;
+      if (cfg.next) {
+        fill('[data-r-next-text]', `${cfg.next.text} `);
+        const n = fill('[data-r-next-link]', `${cfg.next.label} →`) as HTMLAnchorElement;
+        n.href = cfg.next.href;
+      }
+
+      show('result');
+      screens.result.focus();
+      screens.result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    render();
+  });
+</script>
