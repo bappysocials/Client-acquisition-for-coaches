@@ -30,7 +30,7 @@ export const site = {
   instagramHandle: '@ahbsocials',
   linkedin: '', // e.g. 'https://www.linkedin.com/in/your-name/' (empty = hidden)
   reviewsUrl: '', // link to your reviews profile, proof for 1,300+ reviews (empty = hidden)
-  photo: '/alamgir.jpg', // 1080x1350, made from photo-source/alamgir-cutout.png (empty = initials badge)
+  photo: '/alamgir.webp', // 1080x1350, made from photo-source/alamgir-cutout.png (empty = initials badge)
   gaId: '', // Google Analytics 4 ID, e.g. 'G-XXXXXXX' (empty = no analytics)
 } as const;
 
@@ -300,11 +300,11 @@ export const skills = [
 // Work samples. Tiles without an image stay hidden. TODO: all images are placeholders, replace later
 // (drop new files in /public/work/ with the same names, or change the src paths).
 export const workSamples: { label: string; src?: string }[] = [
-  { label: 'Instagram carousel: a problem-awareness post', src: '/work/post-03.jpg' },
-  { label: 'Instagram single post: a viewpoint post', src: '/work/post-02.jpg' },
-  { label: 'Reel cover and hook', src: '/work/post-10.jpg' },
-  { label: 'A lead-capture landing page built for my own brand', src: '/work/landing.jpg' }, // TODO: placeholder screenshot
-  { label: 'A welcome email from a nurture sequence', src: '/work/email.jpg' }, // TODO: placeholder mock-up
+  { label: 'Instagram carousel: a problem-awareness post', src: '/work/post-03.webp' },
+  { label: 'Instagram single post: a viewpoint post', src: '/work/post-02.webp' },
+  { label: 'Reel cover and hook', src: '/work/post-10.webp' },
+  { label: 'A lead-capture landing page built for my own brand', src: '/work/landing.webp' }, // TODO: placeholder screenshot
+  { label: 'A welcome email from a nurture sequence', src: '/work/email.webp' }, // TODO: placeholder mock-up
 ];
 
 // Case studies: add only confirmed results with written client permission. Section hidden while empty.
@@ -322,50 +322,50 @@ export const caseStudies: {
 // Order matters: the home page shows the first 6.
 export const reviews: { src: string; name: string; alt: string; w: number; h: number }[] = [
   {
-    src: '/reviews/adamg8r.png', name: 'adamg8r', w: 536, h: 295,
+    src: '/reviews/adamg8r.webp', name: 'adamg8r', w: 536, h: 295,
     alt: 'Fiverr review from adamg8r, United States, 5 stars: Great to work with and very simple setup to organically gain followers. Nearly doubled followers in 2 weeks - from 260 to 490. Also provided some ideas to improve quality and gain more followers. Thanks very much.',
   },
   {
-    src: '/reviews/arpik2022.png', name: 'arpik2022', w: 536, h: 310,
+    src: '/reviews/arpik2022.webp', name: 'arpik2022', w: 536, h: 310,
     alt: 'Fiverr review from arpik2022, United Kingdom, 5 stars: Bappy is a master of his trade - he increased my followers by 40% in such a short time. I could see he worked tirelessly to get results. He communicated throughout and is a Top guy - do not hesitate you will not be disappointed!',
   },
   {
-    src: '/reviews/niunikky.png', name: 'niunikky', w: 536, h: 295,
+    src: '/reviews/niunikky.webp', name: 'niunikky', w: 536, h: 295,
     alt: 'Fiverr review from niunikky, United Kingdom, 5 stars: He did a very good job. Our target followers are quite niched (we wanted only female followers from a particular region) and he targeted them perfectly. The account grew organically with real followers within our niche. Well done. Really impressed. Will order again.',
   },
   {
-    src: '/reviews/willyandrews.png', name: 'willyandrews', w: 536, h: 280,
+    src: '/reviews/willyandrews.webp', name: 'willyandrews', w: 536, h: 280,
     alt: "Fiverr review from willyandrews, United Kingdom, 5 stars: He's boosted our engagement and followers at a phenomenal rate. We will be returning for more services in future. Thoroughly recommend!",
   },
   {
-    src: '/reviews/natalyblanco.png', name: 'natalyblanco', w: 536, h: 280,
+    src: '/reviews/natalyblanco.webp', name: 'natalyblanco', w: 536, h: 280,
     alt: "Fiverr review from natalyblanco, Costa Rica, 5 stars: One of the best gigs I ever bought. I got 100% real, organic and the most important TARGETED followers. I'm very content with the result and I'm ordering again.",
   },
   {
-    src: '/reviews/dlgisp500.png', name: 'dlgisp500', w: 536, h: 270,
+    src: '/reviews/dlgisp500.webp', name: 'dlgisp500', w: 536, h: 270,
     alt: 'Fiverr review from dlgisp500, Australia, 5 stars: Fantastic service! The job was completed seamlessly and seller delivered exactly what was advertised. I will definitely use this again. Must try for anyone who wants to grow their following organically.',
   },
   {
-    src: '/reviews/shreddedyou.png', name: 'shreddedyou', w: 536, h: 260,
+    src: '/reviews/shreddedyou.webp', name: 'shreddedyou', w: 536, h: 260,
     alt: 'Fiverr review from shreddedyou, Canada, 5 stars: Amazing seller! Great work and guidance - communication is excellent and seller was very flexible in terms of changing direction etc. HIGHLY recommend',
   },
   {
-    src: '/reviews/serafina1212.png', name: 'serafina1212', w: 536, h: 260,
+    src: '/reviews/serafina1212.webp', name: 'serafina1212', w: 536, h: 260,
     alt: 'Fiverr review from serafina1212, United States, 5 stars: So happy with the service! Got a bunch of real people!! not bots or weird men on my page! Incredibly happy that I chose this seller! Thank you',
   },
   {
-    src: '/reviews/gaddahcreate.png', name: 'gaddahcreate', w: 536, h: 290,
+    src: '/reviews/gaddahcreate.webp', name: 'gaddahcreate', w: 536, h: 290,
     alt: "Fiverr review from gaddahcreate, United States, 5 stars: Great communication, which is my number one requirement when hiring online, and you went above and beyond. I would definitely hire again.",
   },
   {
-    src: '/reviews/mikeguitarfulle.png', name: 'mikeguitarfulle', w: 536, h: 250,
+    src: '/reviews/mikeguitarfulle.webp', name: 'mikeguitarfulle', w: 536, h: 250,
     alt: 'Fiverr review from mikeguitarfulle, United States, 5 stars: It was great. He responded timely and gave me advice along the way. He is one of the best I have worked with so far.',
   },
 ];
 // Video reviews: real clients on camera. Web copies in public/testimonials/
 // (originals kept in /video-source, outside the site).
 export const videoReviews: { src: string; poster: string; name: string; handle?: string; length: string }[] = [
-  { src: '/testimonials/sheri-vettel.mp4', poster: '/testimonials/sheri-vettel.jpg', name: 'Sheri Vettel', length: '1:36' },
-  { src: '/testimonials/sean-watson.mp4', poster: '/testimonials/sean-watson.jpg', name: 'Sean Watson', handle: '@sean_watson_magician', length: '0:35' },
-  { src: '/testimonials/tamara.mp4', poster: '/testimonials/tamara.jpg', name: 'Tamara', handle: '@tamaraseerkissoon', length: '0:26' },
+  { src: '/testimonials/sheri-vettel.mp4', poster: '/testimonials/sheri-vettel.webp', name: 'Sheri Vettel', length: '1:36' },
+  { src: '/testimonials/sean-watson.mp4', poster: '/testimonials/sean-watson.webp', name: 'Sean Watson', handle: '@sean_watson_magician', length: '0:35' },
+  { src: '/testimonials/tamara.mp4', poster: '/testimonials/tamara.webp', name: 'Tamara', handle: '@tamaraseerkissoon', length: '0:26' },
 ];

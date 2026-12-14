@@ -23,7 +23,7 @@ import {
 } from '../data/site';
 
 const samples = workSamples.filter((w) => w.src);
-const heroImage = site.photo || '/work/post-03.jpg'; // TODO: placeholder until your own photo is set in site.ts
+const heroImage = site.photo || '/work/post-03.webp'; // TODO: placeholder until your own photo is set in site.ts
 const method = funnel.map((f) => ({ ...f, service: services.find((s) => s.id === f.serviceId) }));
 const [, clients, projects, reviews] = stats;
 const platforms = [
