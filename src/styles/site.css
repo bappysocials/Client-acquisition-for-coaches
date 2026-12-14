@@ -11,6 +11,8 @@
 @import '@fontsource-variable/dm-sans';
 
 :root {
+  /* the site sets its own colours: stop browser auto-dark modes from repainting them */
+  color-scheme: only light;
   /* forest: the dark bands */
   --forest-950: #0f2a1e;
   --forest:     #173d2b;

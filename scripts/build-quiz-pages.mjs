@@ -65,6 +65,7 @@ function page(quiz) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <meta name="robots" content="noindex, nofollow">
 <title>${esc(quiz.metaTitle)}</title>
 <meta name="description" content="${esc(quiz.description)}">
