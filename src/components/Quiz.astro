@@ -12,7 +12,7 @@ const igHandle = site.instagramHandle.replace(/^@/, '');
 const config = {
   questions: quiz.questions,
   results: quiz.results,
-  formAction: site.quizFormAction,
+  form: site.quizForms[quiz.slug] ?? null,
   slug: quiz.slug,
   bookUrl: site.bookUrl,
   cta: site.cta,
@@ -144,7 +144,7 @@ const input =
   type Config = {
     questions: { q: string; options: Option[] }[];
     results: Record<string, Result>;
-    formAction: string;
+    form: { action: string; resultField: string } | null;
     slug: string;
     dmUrl: string;
     next: { text: string; label: string; href: string } | null;
@@ -243,13 +243,18 @@ const input =
       const key = tally();
       const r = cfg.results[key];
 
-      if (cfg.formAction) {
-        // Fire-and-forget to the email tool; the result shows either way.
-        fetch(cfg.formAction, {
+      if (cfg.form) {
+        // Fire-and-forget to Kit; the result shows either way.
+        fetch(cfg.form.action, {
           method: 'POST',
           mode: 'no-cors',
+          keepalive: true,
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams({ name, email, quiz: cfg.slug, result: key }),
+          body: new URLSearchParams({
+            email_address: email,
+            'fields[first_name]': name,
+            [`fields[${cfg.form.resultField}]`]: r.title,
+          }),
         }).catch(() => {});
       }
 

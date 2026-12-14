@@ -17,9 +17,13 @@ export const site = {
   // TODO: Trafft booking. Paste EITHER the full embed code Trafft gives you into bookingEmbed
   // (between the backticks, scripts included), OR just the booking page link into calendarUrl.
   // bookingEmbed wins if both are set. Both empty = "calendar is being set up" panel on /book/.
-  // TODO: the quizzes (/quiz/...) send name + email here. Paste your email tool's form
-  // action URL (MailerLite, Kit/ConvertKit, Mailchimp...). Empty = results still show, but no email is saved.
-  quizFormAction: '',
+  // Kit (kit.com) form each quiz sends its leads to, by quiz slug. The number is the form ID in Kit.
+  // resultField = the Kit custom field that stores the person's quiz result.
+  quizForms: {
+    'client-blocker': { action: 'https://app.kit.com/forms/10330532/subscriptions', resultField: 'client_blocker_result' },
+    'coach-brand-type': { action: 'https://app.kit.com/forms/10330538/subscriptions', resultField: 'coach_brand_type_result' },
+    'content-gap': { action: 'https://app.kit.com/forms/10330546/subscriptions', resultField: 'content_gap_result' },
+  } as Record<string, { action: string; resultField: string }>,
 
   bookingEmbed: `<div class="embedded-booking" data-url="https://bappysocials.trafft.com" data-query="&t=s&uuid=b26ac716-0840-43fa-b2dd-ec49bda2ed59" data-lang="en" data-autoresize="0" data-showsidebar="1" data-autoscroll="1" data-showservices="0" style="min-width: 320px; height: 768px;"></div><script type="text/javascript" src="https://bappysocials.trafft.com/embed.js" async></script>`,
   calendarUrl: 'https://bappysocials.trafft.com/',

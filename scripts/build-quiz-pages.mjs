@@ -17,8 +17,8 @@ const outDir = join(root, 'quiz-pages');
 const SITE = 'https://bappysocials.com'; // TODO: confirm your live domain
 const BOOK_URL = `${SITE}${site.bookUrl}`;
 const PRIVACY_URL = `${SITE}/privacy-policy/`;
-// Links between quizzes: sibling files in the same folder (e.g. content-gap.html).
-const quizHref = (href) => `${href.replace(/^\/quiz\//, '').replace(/\/$/, '')}.html`;
+// Links between quizzes: each one is hosted in its own folder (e.g. bappysocials.com/content-gap/).
+const quizHref = (href) => href.replace(/^\/quiz\//, '/');
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -55,7 +55,7 @@ function page(quiz) {
   const config = {
     questions: quiz.questions,
     results: quiz.results,
-    formAction: site.quizFormAction,
+    form: site.quizForms[quiz.slug] ?? null,
     slug: quiz.slug,
     dmUrl: `https://ig.me/m/${site.instagramHandle.replace(/^@/, '')}`,
     next: quiz.next ? { ...quiz.next, href: quizHref(quiz.next.href) } : null,
@@ -234,12 +234,14 @@ function page(quiz) {
     var key = tally();
     var r = cfg.results[key];
 
-    if (cfg.formAction) {
-      // Fire-and-forget to the email tool; the result shows either way.
-      fetch(cfg.formAction, {
-        method: 'POST', mode: 'no-cors',
+    if (cfg.form) {
+      // Fire-and-forget to Kit; the result shows either way.
+      var lead = new URLSearchParams({ email_address: email, 'fields[first_name]': name });
+      lead.set('fields[' + cfg.form.resultField + ']', r.title);
+      fetch(cfg.form.action, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ name: name, email: email, quiz: cfg.slug, result: key })
+        body: lead
       }).catch(function () {});
     }
 
