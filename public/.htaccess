@@ -1,2 +1,7 @@
 # Hostinger (Apache): show the site's own 404 page
 ErrorDocument 404 /404.html
+
+# One address only: www.bappysocials.com goes to bappysocials.com
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.bappysocials\.com$ [NC]
+RewriteRule ^ https://bappysocials.com%{REQUEST_URI} [R=301,L]

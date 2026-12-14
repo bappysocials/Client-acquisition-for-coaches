@@ -1,7 +1,7 @@
 // Builds the 3 quizzes as standalone, single-file HTML pages (for hosting outside the main site).
 // Run:  npm run quizzes      Output: quiz-pages/<slug>.html
 // Content comes from src/data/quizzes.ts (same as the site's /quiz/ pages), CSS is real Tailwind,
-// compiled and inlined, so each file works on its own: no build step, no other files needed.
+// compiled and inlined. Fonts come from the main site's /fonts/ folder (public/fonts).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -69,10 +69,20 @@ function page(quiz) {
 <meta name="robots" content="noindex, nofollow">
 <title>${esc(quiz.metaTitle)}</title>
 <meta name="description" content="${esc(quiz.description)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>/*__CSS__*/</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(quiz.heading)}">
+<meta property="og:description" content="${esc(quiz.description)}">
+<meta property="og:url" content="${SITE}/${quiz.slug}/">
+<meta property="og:image" content="${SITE}/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(/fonts/dm-sans.woff2) format('woff2')}
+/*__CSS__*/</style>
 </head>
 <body>
 <header class="bg-forest-950">
